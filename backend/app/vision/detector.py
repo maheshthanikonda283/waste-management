@@ -3,10 +3,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-import cv2
-import numpy as np
-from PIL import Image
-
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -123,16 +119,19 @@ class WasteDetector:
         self._ensure_loaded()
         start = time.perf_counter()
 
-        pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-        img_np = np.array(pil_img)
-        height, width = img_np.shape[:2]
-
         objects: list[dict[str, Any]] = []
         primary_category = "unknown"
         primary_confidence = 0.0
         note = ""
+        width, height = 0, 0
 
         if self._model is not None:
+            import numpy as np
+            from PIL import Image
+
+            pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+            img_np = np.array(pil_img)
+            height, width = img_np.shape[:2]
             results = self._model.predict(
                 source=img_np,
                 conf=settings.YOLO_CONFIDENCE_THRESHOLD,
@@ -163,17 +162,29 @@ class WasteDetector:
             else:
                 note = "No objects detected above confidence threshold. Classified as unknown for manual inspection."
         else:
-            # Honest fallback: compute simple image quality telemetry (brightness/edge density)
-            # WITHOUT inventing a fake waste category or fake confidence score.
-            gray = cv2.cvtColor(img_np, cv2.COLOR_RGB2GRAY)
-            edges = cv2.Canny(gray, 80, 180)
-            edge_density = float(np.mean(edges > 0))
-            brightness = float(np.mean(gray))
-            note = (
-                f"{self._load_error} Image received ({width}x{height}, "
-                f"mean brightness {brightness:.1f}/255, edge density {edge_density:.3f}). "
-                "Returning 'unknown' rather than fabricating a random AI prediction."
-            )
+            # Honest fallback without fabricating AI labels or requiring heavy CV libs on serverless.
+            try:
+                import cv2
+                import numpy as np
+                from PIL import Image
+
+                pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+                img_np = np.array(pil_img)
+                height, width = img_np.shape[:2]
+                gray = cv2.cvtColor(img_np, cv2.COLOR_RGB2GRAY)
+                edges = cv2.Canny(gray, 80, 180)
+                edge_density = float(np.mean(edges > 0))
+                brightness = float(np.mean(gray))
+                note = (
+                    f"{self._load_error} Image received ({width}x{height}, "
+                    f"mean brightness {brightness:.1f}/255, edge density {edge_density:.3f}). "
+                    "Returning 'unknown' rather than fabricating a random AI prediction."
+                )
+            except ImportError:
+                note = (
+                    f"{self._load_error} Image received ({len(image_bytes)} bytes). "
+                    "Install backend/requirements-ml.txt and trained YOLO weights for live vision inference."
+                )
 
         latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
         requires_manual_review = (

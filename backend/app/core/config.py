@@ -13,9 +13,12 @@ class Settings:
     APP_ENV: str = os.getenv("APP_ENV", "development")
     OPERATING_MODE: str = os.getenv("OPERATING_MODE", "SIMULATION")  # SIMULATION | HARDWARE
 
+    IS_VERCEL: bool = bool(os.getenv("VERCEL"))
     DATABASE_URL: str = os.getenv(
         "DATABASE_URL",
-        f"sqlite:///{(BASE_DIR / 'backend' / 'ecosort.db').as_posix()}",
+        "sqlite:////tmp/ecosort.db"
+        if os.getenv("VERCEL")
+        else f"sqlite:///{(BASE_DIR / 'backend' / 'ecosort.db').as_posix()}",
     )
 
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
@@ -49,7 +52,7 @@ class Settings:
 
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = int(os.getenv("RATE_LIMIT_REQUESTS_PER_MINUTE", "240"))
 
-    UPLOAD_DIR: Path = BASE_DIR / "backend" / "uploads"
+    UPLOAD_DIR: Path = Path("/tmp/uploads") if os.getenv("VERCEL") else BASE_DIR / "backend" / "uploads"
 
 
 @lru_cache

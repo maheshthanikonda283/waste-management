@@ -1,11 +1,5 @@
 from typing import Any
 
-import numpy as np
-import pandas as pd
-from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
-from sklearn.model_selection import train_test_split
 from sqlalchemy.orm import Session
 
 from app.models import ModelMetric, SensorReading, SmartBin
@@ -38,6 +32,26 @@ def train_and_compare_bin_predictors(db: Session) -> dict[str, Any]:
     Honest guardrail: explicitly reports whether data comes from simulated seed readings
     and refuses to claim production accuracy on insufficient observations.
     """
+    try:
+        import numpy as np
+        import pandas as pd
+        from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
+        from sklearn.linear_model import LinearRegression
+        from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+        from sklearn.model_selection import train_test_split
+    except ImportError:
+        return {
+            "status": "ml_runtime_unavailable",
+            "sample_count": 0,
+            "message": (
+                "scikit-learn/pandas are excluded from lightweight serverless deployments "
+                "to stay within Vercel's lambda size limit. Install backend/requirements-ml.txt "
+                "on a full Python/Docker server to train and compare regression baselines."
+            ),
+            "models": [],
+            "forecasts": [],
+        }
+
     rows = (
         db.query(SensorReading, SmartBin)
         .join(SmartBin, SensorReading.bin_id == SmartBin.id)
