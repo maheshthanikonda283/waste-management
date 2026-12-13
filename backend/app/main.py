@@ -1,6 +1,13 @@
+import sys
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from pathlib import Path
+
+# Ensure `backend/` is on sys.path whether invoked as `app.main:app` or `backend.app.main:app`
+_BACKEND_DIR = str(Path(__file__).resolve().parents[1])
+if _BACKEND_DIR not in sys.path:
+    sys.path.insert(0, _BACKEND_DIR)
 
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware

@@ -1,0 +1,7 @@
+[project]
+name = "ecosort-ai-backend"
+version = "2.0.0"
+requires-python = ">=3.12"
+
+[tool.vercel]
+entrypoint = "backend.app.main:app"
