@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Local SQLite database & uploads
+*.db
+*.sqlite3
+backend/uploads/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Vite / Expo
+node_modules/
+frontend/dist/
+mobile/.expo/
+mobile/dist/
+npm-debug.log*
+
+# AI model weights & generated datasets
+ai/models/*.pt
+ai/models/*.onnx
+ai/models/ecosort_yolo/
+ai/datasets/processed/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

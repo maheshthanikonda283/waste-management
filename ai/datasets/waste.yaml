@@ -1,0 +1,18 @@
+# EcoSort AI 2.0 - YOLO Waste Detection Dataset Configuration
+# Compatible with Ultralytics YOLOv8 / YOLO11
+
+path: ai/datasets/processed
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: plastic
+  1: paper
+  2: cardboard
+  3: metal
+  4: glass
+  5: organic
+  6: e-waste
+  7: general
+  8: hazardous
