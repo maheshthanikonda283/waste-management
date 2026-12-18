@@ -1,12 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useLiveWebSocket(onEvent) {
+  const isVercelNoWs =
+    typeof window !== "undefined" &&
+    window.location.hostname.endsWith(".vercel.app") &&
+    !import.meta.env.VITE_WS_URL;
+
   const [connected, setConnected] = useState(false);
   const [lastEvent, setLastEvent] = useState(null);
   const callbackRef = useRef(onEvent);
   callbackRef.current = onEvent;
 
   useEffect(() => {
+    if (isVercelNoWs) return undefined;
+
     const protocol = window.location.protocol === "https:" ? "wss" : "ws";
     const defaultUrl = `${protocol}://${window.location.host}/ws/live`;
     const wsUrl = import.meta.env.VITE_WS_URL || defaultUrl;
@@ -45,7 +52,7 @@ export function useLiveWebSocket(onEvent) {
       clearTimeout(timer);
       if (ws) ws.close();
     };
-  }, []);
+  }, [isVercelNoWs]);
 
-  return { connected, lastEvent };
+  return { connected, lastEvent, serverless: isVercelNoWs };
 }

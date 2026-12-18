@@ -41,7 +41,7 @@ export default function App() {
   const [email, setEmail] = useState("admin@ecosort.demo");
   const [password, setPassword] = useState("EcoAdmin@2026");
   const [authErr, setAuthErr] = useState("");
-  const { connected, lastEvent } = useLiveWebSocket();
+  const { connected, lastEvent, serverless } = useLiveWebSocket();
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -136,11 +136,13 @@ export default function App() {
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium ${
                 connected
                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  : serverless
+                  ? "border-sky-500/30 bg-sky-500/10 text-sky-400"
                   : "border-slate-600 bg-slate-800/50 text-slate-400"
               }`}
             >
               {connected ? <Wifi className="h-3 w-3" /> : <WifiOff className="h-3 w-3" />}
-              {connected ? "WS Live" : "WS Offline"}
+              {connected ? "WS Live" : serverless ? "REST Mode" : "WS Offline"}
             </span>
             {currentUser ? (
               <button
