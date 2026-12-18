@@ -506,7 +506,7 @@ export function CityWasteMapPage() {
 
   return (
     <div className="space-y-4">
-      <DemoBanner text="Interactive GIS map of Hyderabad (Demo). Red/Amber markers indicate high-fill bins; Blue markers indicate simulated collection trucks; Teal markers indicate recycling/composting centers." />
+      <DemoBanner text="Interactive GIS map of Hyderabad — KPHB Colony & nearby wards (Demo). Red/Amber markers indicate high-fill bins; Blue markers indicate simulated collection trucks; Teal markers indicate recycling/composting centers." />
       <CityWasteMapView bins={bins} centers={centers} vehicles={overview?.vehicles || []} heightClass="h-[460px]" />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {wards.map((w) => (

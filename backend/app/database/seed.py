@@ -189,13 +189,13 @@ def seed_database(db: Session) -> None:
         roles[name] = r
     db.flush()
 
-    # 2. City & Wards (Hyderabad - clearly labeled demonstration data)
+    # 2. City & Wards (Hyderabad - KPHB Colony & nearby wards, clearly labeled demonstration data)
     city = City(
-        name="Hyderabad (Demo)",
+        name="Hyderabad — KPHB Colony (Demo)",
         state="Telangana",
         country="India",
-        center_lat=17.4126,
-        center_lng=78.4482,
+        center_lat=17.4948,
+        center_lng=78.3996,
         population=6809970,
         is_demo_data=True,
     )
@@ -203,12 +203,12 @@ def seed_database(db: Session) -> None:
     db.flush()
 
     wards_seed = [
-        ("W-01", "Madhapur", "West Zone", 17.4486, 78.3908, 128000, 84.2),
-        ("W-02", "Gachibowli", "West Zone", 17.4401, 78.3489, 114000, 81.5),
-        ("W-03", "Banjara Hills", "Central Zone", 17.4156, 78.4347, 92000, 79.0),
-        ("W-04", "Secunderabad", "North Zone", 17.4399, 78.4983, 145000, 72.8),
-        ("W-05", "LB Nagar", "East Zone", 17.3457, 78.5522, 138000, 68.4),
-        ("W-06", "Kukatpally", "North-West Zone", 17.4849, 78.4138, 162000, 76.1),
+        ("W-01", "KPHB Phase 1 & 2", "Kukatpally Circle", 17.4915, 78.4015, 118000, 84.2),
+        ("W-02", "KPHB Phase 3 & Metro", "Kukatpally Circle", 17.4948, 78.3996, 134000, 81.5),
+        ("W-03", "KPHB Phase 6 & Forum", "Kukatpally Circle", 17.4842, 78.3890, 102000, 79.0),
+        ("W-04", "JNTU & Nizampet Rd", "North-West Zone", 17.4988, 78.3912, 145000, 75.8),
+        ("W-05", "Kukatpally Y-Junction", "Kukatpally Circle", 17.4849, 78.4138, 138000, 72.4),
+        ("W-06", "Miyapur Link Zone", "North-West Zone", 17.4968, 78.3614, 152000, 76.1),
     ]
     wards = []
     for code, name, zone, lat, lng, pop, eff in wards_seed:
@@ -268,26 +268,26 @@ def seed_database(db: Session) -> None:
             )
         )
 
-    # 6. Smart Bins (18 bins across 6 wards) with deterministic historical readings
+    # 6. Smart Bins (18 bins across KPHB Colony & nearby Hyderabad wards)
     bin_specs = [
-        ("BIN-101", "Madhapur IT Park Gate", 0, "office", "plastic", 0.004, 0.005, 88.0, 29.5, "online"),
-        ("BIN-102", "Durgam Cheruvu Walkway", 0, "transit", "general", -0.005, 0.003, 72.0, 21.0, "online"),
-        ("BIN-103", "Madhapur Rythu Bazaar", 0, "market", "organic", 0.002, -0.006, 94.0, 48.2, "warning"),
-        ("BIN-201", "Gachibowli Stadium East", 1, "transit", "plastic", 0.003, 0.002, 54.0, 14.8, "online"),
-        ("BIN-202", "Financial District Plaza", 1, "office", "paper", -0.004, 0.005, 41.0, 10.2, "online"),
-        ("BIN-203", "Gachibowli Community Block", 1, "residential", "organic", 0.006, -0.003, 79.0, 32.4, "online"),
-        ("BIN-301", "Banjara Hills Rd 12 Market", 2, "market", "organic", 0.002, 0.004, 91.0, 44.0, "warning"),
-        ("BIN-302", "Care Hospital Precinct", 2, "hospital", "general", -0.003, -0.004, 66.0, 19.6, "online"),
-        ("BIN-303", "Jubilee Checkpost Hub", 2, "transit", "metal", 0.005, -0.005, 48.0, 18.2, "online"),
-        ("BIN-401", "Secunderabad Station North", 3, "transit", "general", 0.003, 0.004, 96.0, 41.5, "warning"),
-        ("BIN-402", "Monda Market Complex", 3, "market", "organic", -0.004, 0.002, 85.0, 39.8, "online"),
-        ("BIN-403", "Clock Tower School Lane", 3, "school", "paper", 0.001, -0.005, 36.0, 8.9, "online"),
-        ("BIN-501", "LB Nagar Metro Concourse", 4, "transit", "plastic", 0.004, -0.002, 82.0, 26.4, "online"),
-        ("BIN-502", "Kothapet Fruit Market", 4, "market", "organic", -0.005, 0.004, 93.0, 46.7, "warning"),
-        ("BIN-503", "LB Nagar Housing Sector B", 4, "residential", "glass", 0.002, 0.006, 58.0, 23.1, "online"),
-        ("BIN-601", "Kukatpally Y-Junction", 5, "transit", "general", 0.003, 0.003, 76.0, 25.3, "online"),
-        ("BIN-602", "KPHB Colony Phase 3", 5, "residential", "organic", -0.003, -0.004, 64.0, 28.0, "online"),
-        ("BIN-603", "Kukatpally Electronics Hub", 5, "office", "e-waste", 0.005, -0.002, 31.0, 11.4, "online"),
+        ("BIN-101", "KPHB Phase 1 Main Gate", 0, "office", "plastic", 0.002, 0.003, 88.0, 29.5, "online"),
+        ("BIN-102", "KPHB Phase 2 Park Lane", 0, "residential", "general", -0.003, 0.002, 72.0, 21.0, "online"),
+        ("BIN-103", "KPHB Phase 1 Rythu Bazaar", 0, "market", "organic", 0.001, -0.004, 94.0, 48.2, "warning"),
+        ("BIN-201", "KPHB Metro Station East", 1, "transit", "plastic", 0.002, 0.001, 54.0, 14.8, "online"),
+        ("BIN-202", "KPHB Phase 3 Temple Rd", 1, "residential", "paper", -0.002, 0.003, 41.0, 10.2, "online"),
+        ("BIN-203", "KPHB Phase 3 Community Block", 1, "residential", "organic", 0.004, -0.002, 79.0, 32.4, "online"),
+        ("BIN-301", "Forum Sujana Mall Plaza", 2, "market", "organic", 0.002, 0.003, 91.0, 44.0, "warning"),
+        ("BIN-302", "KPHB Phase 6 Clinic Precinct", 2, "hospital", "general", -0.002, -0.003, 66.0, 19.6, "online"),
+        ("BIN-303", "KPHB Phase 6 Tech Hub", 2, "office", "metal", 0.003, -0.003, 48.0, 18.2, "online"),
+        ("BIN-401", "JNTU Metro Crossroad", 3, "transit", "general", 0.002, 0.003, 96.0, 41.5, "warning"),
+        ("BIN-402", "Nizampet Road Market", 3, "market", "organic", -0.003, 0.002, 85.0, 39.8, "online"),
+        ("BIN-403", "JNTU Campus Gate 2", 3, "school", "paper", 0.001, -0.003, 36.0, 8.9, "online"),
+        ("BIN-501", "Kukatpally Metro Concourse", 4, "transit", "plastic", 0.003, -0.002, 82.0, 26.4, "online"),
+        ("BIN-502", "Kukatpally Vegetable Market", 4, "market", "organic", -0.004, 0.003, 93.0, 46.7, "warning"),
+        ("BIN-503", "Vivekananda Nagar Sector B", 4, "residential", "glass", 0.002, 0.004, 58.0, 23.1, "online"),
+        ("BIN-601", "Miyapur Metro Hub", 5, "transit", "general", 0.003, 0.002, 76.0, 25.3, "online"),
+        ("BIN-602", "Hydernagar Colony Block 4", 5, "residential", "organic", -0.002, -0.003, 64.0, 28.0, "online"),
+        ("BIN-603", "KPHB Electronics & IT Corridor", 5, "office", "e-waste", 0.004, -0.002, 31.0, 11.4, "online"),
     ]
     bins = []
     for code, label, wi, ltype, cat, dlat, dlng, fill, wt, sstat in bin_specs:
@@ -399,11 +399,11 @@ def seed_database(db: Session) -> None:
             )
         )
 
-    # 8. Collection Vehicles
+    # 8. Collection Vehicles (around KPHB Colony, Hyderabad)
     vehicles_seed = [
-        ("EV-COMP-01", "EcoTruck Alpha (EV)", "Ramesh Naik", 1500.0, 420.0, "available", 17.4320, 78.4070),
-        ("EV-COMP-02", "EcoTruck Beta (EV)", "Suresh Kumar", 1200.0, 280.0, "available", 17.4190, 78.4580),
-        ("CNG-COMP-03", "EcoTruck Gamma (CNG)", "Mahesh Yadav", 1800.0, 610.0, "en_route", 17.3750, 78.5220),
+        ("EV-COMP-01", "EcoTruck Alpha (EV)", "Ramesh Naik", 1500.0, 420.0, "available", 17.4925, 78.4010),
+        ("EV-COMP-02", "EcoTruck Beta (EV)", "Suresh Kumar", 1200.0, 280.0, "available", 17.4865, 78.3935),
+        ("CNG-COMP-03", "EcoTruck Gamma (CNG)", "Mahesh Yadav", 1800.0, 610.0, "en_route", 17.4980, 78.3870),
     ]
     for code, name, driver, cap, load, stat, lat, lng in vehicles_seed:
         db.add(
@@ -417,8 +417,8 @@ def seed_database(db: Session) -> None:
                 status=stat,
                 latitude=lat,
                 longitude=lng,
-                depot_lat=17.4126,
-                depot_lng=78.4482,
+                depot_lat=17.4948,
+                depot_lng=78.3996,
                 is_simulated=True,
             )
         )
@@ -436,14 +436,14 @@ def seed_database(db: Session) -> None:
                 )
             )
 
-    # 9. Recycling Centers (demonstration locations)
+    # 9. Recycling Centers (KPHB Colony & nearby Hyderabad demonstration locations)
     centers_seed = [
-        ("West Zone Dry Waste Collection Center (Demo)", "recycling", "Plot 14, Madhapur Main Rd, Hyderabad", 0, 17.4452, 78.3875, ["plastic", "paper", "cardboard", "metal", "glass"]),
-        ("Cyberabad Authorized E-Waste Drop-Off (Demo)", "e-waste", "Gachibowli Circle, Tech Corridor", 1, 17.4425, 78.3522, ["e-waste"]),
-        ("Banjara Community Compost Unit (Demo)", "composting", "Road No. 10 Park Annexe, Banjara Hills", 2, 17.4182, 78.4310, ["organic"]),
-        ("Secunderabad MRF & Recovery Hub (Demo)", "recycling", "Near Paradise Junction, Secunderabad", 3, 17.4415, 78.4910, ["plastic", "paper", "cardboard", "metal"]),
-        ("LB Nagar Authorized Disposal & Transfer Station (Demo)", "authorized_disposal", "Ring Road Service Lane, LB Nagar", 4, 17.3489, 78.5480, ["general", "hazardous", "e-waste"]),
-        ("Kukatpally Green Compost Park (Demo)", "composting", "KPHB Phase 1 Community Yard", 5, 17.4880, 78.4095, ["organic", "paper", "cardboard"]),
+        ("KPHB Phase 1 Green Compost Park (Demo)", "composting", "KPHB Phase 1 Community Yard, Hyderabad", 0, 17.4910, 78.4032, ["organic", "paper", "cardboard"]),
+        ("KPHB Phase 3 Dry Waste MRF (Demo)", "recycling", "Road No. 3, KPHB Colony, Hyderabad", 1, 17.4955, 78.3982, ["plastic", "paper", "cardboard", "metal", "glass"]),
+        ("Forum & Phase 6 Recovery Point (Demo)", "recycling", "Near Forum Sujana Mall, KPHB Phase 6, Hyderabad", 2, 17.4848, 78.3895, ["plastic", "paper", "cardboard", "metal"]),
+        ("JNTU Authorized E-Waste Drop-Off (Demo)", "e-waste", "JNTU Crossroad Tech Corridor, Hyderabad", 3, 17.4992, 78.3918, ["e-waste"]),
+        ("Kukatpally Transfer & Disposal Station (Demo)", "authorized_disposal", "NH-65 Service Lane, Kukatpally, Hyderabad", 4, 17.4852, 78.4142, ["general", "hazardous", "e-waste"]),
+        ("Miyapur Community Compost Unit (Demo)", "composting", "Miyapur Metro Link Rd, Hyderabad", 5, 17.4972, 78.3635, ["organic"]),
     ]
     for name, ctype, addr, wi, lat, lng, cats in centers_seed:
         db.add(

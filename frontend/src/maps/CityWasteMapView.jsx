@@ -1,8 +1,8 @@
 import { CircleMarker, MapContainer, Polyline, Popup, TileLayer } from "react-leaflet";
 
 export default function CityWasteMapView({
-  center = [17.4126, 78.4482],
-  zoom = 12,
+  center = [17.4948, 78.3996],
+  zoom = 13,
   bins = [],
   centers = [],
   vehicles = [],

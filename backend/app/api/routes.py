@@ -619,7 +619,7 @@ def city_overview(db: Session = Depends(get_db)):
 
     return {
         "data_label": "DEMONSTRATION_DATA",
-        "city": {"name": "Hyderabad (Demo)", "state": "Telangana", "country": "India", "center": [17.4126, 78.4482]},
+        "city": {"name": "Hyderabad — KPHB Colony (Demo)", "state": "Telangana", "country": "India", "center": [17.4948, 78.3996]},
         "totals": {
             "wards": len(wards),
             "smart_bins": len(bins),
